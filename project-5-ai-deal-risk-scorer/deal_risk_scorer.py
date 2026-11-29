@@ -1,12 +1,17 @@
+import os
+
 import anthropic
 import psycopg2
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # ── Database connection 
 conn = psycopg2.connect(
     host="localhost",
     database="postgres",
     user="postgres",
-    password="Aariz1711142207$$",
+    password=os.getenv("PG_PASSWORD"),
     port=5432
 )
 cursor = conn.cursor()
